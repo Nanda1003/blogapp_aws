@@ -28,15 +28,16 @@ const Home = () => {
       });
   }, []);
   const deleteblog = (id) => {
-    axiosInstance.delete("http://localhost:4000/blog/delete/${id}")
-      .then((res) => {
-       window.location.reload();
+  axiosInstance
+    .delete(`http://localhost:4000/blog/${id}`)
+    .then((res) => {
+      setPosts((prevPosts) => prevPosts.filter((p) => p._id !== id)); // update UI without reload
+    })
+    .catch((err) => {
+      console.error("Error deleting blog:", err);
+    });
+};
 
-      })
-      .catch((err) => {
-        console.error("Error deleting blog:", err);
-      });
-  };
 
  let navigate = useNavigate();
   let updateBlog = (post) => {
@@ -128,11 +129,9 @@ const Home = () => {
                         <Button size="small" color="primary" onClick={() => updateBlog(blog)}>
                             Edit
                         </Button>
-                        <Button size="small" color="error" onClick={() => {
-                            deleteblog(blog._id)
-                        }}>
-                            Delete
-                        </Button>
+                        <Button size="small" color="error" onClick={() => deleteblog(post._id)}>
+  Delete
+</Button>
                         <Button size="small" sx={{ color: "#e53935" }}>
           ❤
         </Button>
