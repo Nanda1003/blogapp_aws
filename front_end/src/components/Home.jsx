@@ -18,7 +18,7 @@ const Home = () => {
 
 
   useEffect(() => {
-   axios.get("http://localhost:4000/blog/")  //  correct backend URL
+   axios.get("/api")  //  correct backend URL
 
       .then((res) => {
         setPosts(res.data);
